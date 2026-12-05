@@ -18,8 +18,14 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/jihexiang2-byte/xray-vless-tk-rail:latest
+          tags: |
+            ghcr.io/jihexiang2-byte/xray-vless-tk-rail:latest
+            docker.io/nianyu2026/xray-vless-tk-rail:latest
